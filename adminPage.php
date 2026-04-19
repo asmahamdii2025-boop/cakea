@@ -1,4 +1,9 @@
 <?php
+session_start();
+if (!isset($_SESSION['admin'])) {
+    header('Location: adminform.php');
+    exit();
+}
 include 'connexion.php';
 
 try {

@@ -93,6 +93,7 @@ try {
         <p class="promotion">Cher client, vous avez 30 solde à utiliser !</p>
 
         <br><br>
+        <a href="modifier_profil.php" class="btn btn-primary">Modifier mon profil</a>
         <a href="logout.php" class="btn btn-danger">Déconnexion</a>
     </div>
 </div>
@@ -129,10 +130,12 @@ try {
                     <p class="card-text">Description : <?= htmlspecialchars($article['description']) ?></p>
                     <p class="card-text">Prix : <?= htmlspecialchars($article['prix']) ?></p>
                 </div>
+                <div class="card-footer">
+                    <a href="commande.php" class="btn btn-warning w-100">Commander</a>
+                </div>
             </div>
         </div>
     <?php endforeach; ?>
 </div>
-
 </body>
 </html>

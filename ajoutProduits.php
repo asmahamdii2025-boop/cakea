@@ -11,6 +11,13 @@
 
 <body>
     <?php
+    session_start();
+    if (!isset($_SESSION['admin'])) {
+        header('Location: adminform.php');
+        exit();
+    }
+
+    
     include("connexion.php");
 
     if (isset($_POST["ajouter"]) && isset($_FILES['my_image'])) {

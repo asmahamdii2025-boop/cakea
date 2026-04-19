@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page de Garde</title>
+    <title>Page de garde</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body, html {
@@ -45,8 +45,10 @@
         }
 
         .btn-custom:hover {
-            background-color: darkorange;
+            background-color: black;
         }
+
+        
     </style>
 </head>
 
@@ -57,7 +59,7 @@
         <div>
             <h1>Bienvenue sur notre site</h1>
             <p>Découvrez nos produits et services exceptionnels.</p>
-            <a href="index.php" class="btn btn-custom">Explorer</a>
+            <a href="login.php" class="btn btn-custom">Explorer</a>
         </div>
     </div>
 </body>

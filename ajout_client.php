@@ -27,9 +27,10 @@ if (isset($_POST['NomC'], $_POST['EmailC'], $_POST['PassC'])) {
             $userData = $user->fetch(PDO::FETCH_ASSOC);
 
             // Stocker les informations dans la session
-            $_SESSION['user_name'] = $userData['NomC'];  // Nom de l'utilisateur
-            $_SESSION['user_email'] = $userData['EmailC'];  // Email de l'utilisateur
+            $_SESSION['NomC'] = $userData['NomC'];  // Nom de l'utilisateur
+            $_SESSION['EmailC'] = $userData['EmailC'];  // Email de l'utilisateur
 
+        
             // Rediriger vers le tableau de bord ou une autre page après la connexion
             header('Location: client_dashboard.php'); // Redirection vers le tableau de bord
             exit();

@@ -1,4 +1,10 @@
 <?php
+
+session_start();
+if (!isset($_SESSION['NomC']) && !isset($_SESSION['admin'])) {
+    header('Location: pageG.php');
+    exit();
+}
 include 'connexion.php';
 
 try {
@@ -60,24 +66,24 @@ try {
             </div>
         </div>
     </form>
-
-    <div class="row">
-        <?php foreach ($articles as $article): ?>
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <img src="<?= htmlspecialchars($article['img']) ?>" class="card-img-top" alt="<?= htmlspecialchars($article['nom']) ?>" style="height: 200px; object-fit: cover;">
-                    <div class="card-body">
-                        <h5 class="card-title"><?= htmlspecialchars($article['nom']) ?></h5>
-                        <p class="card-text">Catégorie : <?= htmlspecialchars($article['cat']) ?></p>
-                        <p class="card-text">Description : <?= htmlspecialchars($article['description']) ?></p>
-                        <p class="card-text">prix : <?= htmlspecialchars($article['prix']) ?></p>
-
-                    </div>
+<div class="row">
+    <?php foreach ($articles as $article): ?>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="<?= htmlspecialchars($article['img']) ?>" class="card-img-top" alt="<?= htmlspecialchars($article['nom']) ?>" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title"><?= htmlspecialchars($article['nom']) ?></h5>
+                    <p class="card-text">Catégorie : <?= htmlspecialchars($article['cat']) ?></p>
+                    <p class="card-text">Description : <?= htmlspecialchars($article['description']) ?></p>
+                    <p class="card-text">Prix : <?= htmlspecialchars($article['prix']) ?></p>
+                </div>
+                <div class="card-footer">
+                    <a href="commande.php" class="btn btn-warning w-100">Commander</a>
                 </div>
             </div>
-        <?php endforeach; ?>
-    </div>
-
+        </div>
+    <?php endforeach; ?>
+</div>
     <!-- Ajouter un client ou se connecter -->
 
     <a href="adminform.php" class="btn btn-success">se connecter admin</a>
